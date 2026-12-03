@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>RemoteControl 3.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div><strong>RemoteControl</strong><small> Bureau à distance · 3.0</small></div><span id="status">Déconnecté</span></header>
+  <main>
+    <section class="connect card">
+      <label>Adresse Tailscale HTTPS</label>
+      <input id="server" placeholder="https://nom-du-pc.nom-tailnet.ts.net">
+      <label>Clé d'accès</label>
+      <input id="token" type="password" placeholder="Contenu de access_token.txt">
+      <button id="connect">Se connecter</button>
+      <p class="hint">La connexion passe par votre réseau privé Tailscale.</p>
+    </section>
+    <section id="desktopPanel" hidden>
+      <div class="screenWrap"><img id="screen" alt="Écran du PC"><div id="screenHint">En attente de l'écran…</div></div>
+      <div class="card controls">
+        <div class="row"><button data-key="esc">Échap</button><button data-key="tab">Tab</button><button data-key="enter">Entrée</button><button data-key="backspace">⌫</button></div>
+        <div class="row"><button data-hotkey="ctrl,alt,delete">Ctrl + Alt + Suppr</button><button data-hotkey="win">Touche Windows</button></div>
+        <label>Écrire sur le PC</label>
+        <div class="row"><input id="typing" placeholder="Votre texte…"><button id="sendText">Envoyer</button></div>
+        <label>Pavé tactile</label>
+        <div id="pad" aria-label="Pavé tactile"><span>Faites glisser votre doigt ici pour déplacer la souris</span></div>
+        <div class="row">
+          <button data-click="left">Clic gauche</button>
+          <button data-click="right">Clic droit</button>
+          <button data-click="middle">Molette</button>
+        </div>
+        <div class="row"><button id="scrollUp">Défiler ↑</button><button id="scrollDown">Défiler ↓</button></div>
+        <div class="row"><button data-hotkey="ctrl,c">Copier</button><button data-hotkey="ctrl,v">Coller</button><button data-hotkey="ctrl,a">Tout sélectionner</button></div>
+        <button class="danger" id="disconnect">Déconnecter</button>
+      </div>
+    </section>
+    <p class="foot">Gardez l'accès privé. Déconnectez-vous lorsque vous avez terminé. Le contrôle est destiné à votre propre PC.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
