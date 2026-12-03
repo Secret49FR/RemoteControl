@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>RemoteControl</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">R</span><span>RemoteControl<small>PC REMOTE MANAGEMENT</small></span></a>
+    <div class="top-actions"><span class="secure"><i></i> Connexion privée</span><span class="avatar">RC</span></div>
+  </header>
+
+  <main class="layout">
+    <section class="welcome">
+      <div><p class="eyebrow">TABLEAU DE BORD</p><h1>Bonjour 👋</h1><p class="muted">Gérez votre ordinateur à distance, en toute sécurité.</p></div>
+      <div class="connection-pill" id="connectionPill"><span class="dot"></span><span id="connectionText">Non connecté</span></div>
+    </section>
+
+    <section class="connect card">
+      <div class="section-heading"><div><h2>Votre ordinateur</h2><p class="muted">Renseignez l'adresse privée de votre PC et votre clé d'accès.</p></div><span class="pc-icon">▣</span></div>
+      <div class="form-grid">
+        <label>Adresse du PC (URL HTTPS)
+          <input id="serverUrl" type="url" placeholder="https://mon-pc.exemple.ts.net" autocomplete="url">
+        </label>
+        <label>Clé d'accès
+          <input id="token" type="password" placeholder="Clé affichée au démarrage du logiciel" autocomplete="off">
+        </label>
+      </div>
+      <div class="connect-actions"><button class="button primary" id="connectBtn">Se connecter</button><button class="button secondary" id="disconnectBtn">Déconnecter</button><span class="hint" id="message" role="status">Aucune donnée n'est envoyée avant la connexion.</span></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="card stat"><div class="stat-top"><span>Processeur</span><span class="stat-symbol">CPU</span></div><strong id="cpu">—</strong><div class="meter"><span id="cpuBar"></span></div><small>Utilisation</small></article>
+      <article class="card stat"><div class="stat-top"><span>Mémoire vive</span><span class="stat-symbol">RAM</span></div><strong id="ram">—</strong><div class="meter"><span id="ramBar"></span></div><small>Utilisation</small></article>
+      <article class="card stat"><div class="stat-top"><span>Ordinateur</span><span class="stat-symbol">PC</span></div><strong class="stat-text" id="hostname">—</strong><small id="platform">En attente de connexion</small></article>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><h2>Commandes rapides</h2><p class="muted">Les actions d'alimentation demanderont une confirmation.</p></div></div>
+      <div class="actions-grid">
+        <button class="action-card" data-action="lock"><span class="action-icon">▣</span><b>Verrouiller</b><small>Verrouiller la session Windows</small></button>
+        <button class="action-card warning" data-action="restart"><span class="action-icon">↻</span><b>Redémarrer</b><small>Redémarrer le PC</small></button>
+        <button class="action-card danger" data-action="shutdown"><span class="action-icon">⏻</span><b>Éteindre</b><small>Arrêter le PC</small></button>
+      </div>
+    </section>
+
+    <section class="card notice"><span class="notice-icon">ⓘ</span><div><b>Version de démarrage</b><p>Cette première version vérifie la connexion et affiche les informations système. Le partage d'écran et le contrôle de la souris/clavier seront ajoutés après validation de la connexion sécurisée.</p></div></section>
+    <footer>RemoteControl · Prototype personnel · Accès réservé à vos appareils autorisés</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
